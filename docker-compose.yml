@@ -1,0 +1,57 @@
+<<<<<<< HEAD
+services:
+  web-app:
+    build: ./app
+=======
+version: '3.8'
+
+services:
+  web-app:
+    build: ./app
+    container_name: web-app
+>>>>>>> edcb24ef639dd0fba53d140ced1c602f00780193
+    ports:
+      - "8098:5000"
+    networks:
+      - app-network
+<<<<<<< HEAD
+
+  nginx:
+    image: nginx:alpine
+=======
+    restart: unless-stopped
+
+  nginx:
+    image: nginx:alpine
+    container_name: nginx-server
+>>>>>>> edcb24ef639dd0fba53d140ced1c602f00780193
+    ports:
+      - "80:80"
+    networks:
+      - app-network
+<<<<<<< HEAD
+
+  client:
+    build: ./client
+=======
+    restart: unless-stopped
+
+  client:
+    build: ./client
+    container_name: health-client
+>>>>>>> edcb24ef639dd0fba53d140ced1c602f00780193
+    depends_on:
+      - web-app
+    networks:
+      - app-network
+<<<<<<< HEAD
+
+networks:
+  app-network:
+=======
+    restart: unless-stopped
+
+networks:
+  app-network:
+    driver: bridge
+>>>>>>> edcb24ef639dd0fba53d140ced1c602f00780193
